@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Review your order</title>
+</head>
+<body>
+  <h1>Review your order</h1>
+  <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+
+  <h2 >Shipping address</h2>
+  <p style="color:blue;" > Name: John Doe <br>
+Address: Badensche Str. 26
+10715 Berlin
+Germany</strong> <span id="shipping"></span></p>
+
+
+  <h2>Totals</h2>
+  <p style="color:blue;" >Items: 90.00 USD, <br> Shipping: 15.00 USD,<br>  Total: 105.00 USD</p>
+
+  <button id="confirm-btn">Confirm & Place Order</button>
+
+  <script>
+    
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get("token");
+    document.getElementById("order-id").textContent = orderId;
+
+    
+   
+  
+
+   
+
+    document.getElementById("confirm-btn").addEventListener("click", () => {
+      alert("In production: this would PATCH then CAPTURE the order on the server.\nFor this exercise, I did those calls via Postman.");
+    });
+  </script>
+</body>
+</html>
